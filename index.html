@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地藏占察惡業 - V12.0</title>
+    <style>
+        :root {
+            --primary: #5c6bc0;
+            --accent: #ffa726;
+            --text: #333;
+            --bg: #f7f7f7;
+            --card-bg: #ffffff;
+        }
+        body { font-family: '微軟正黑體', sans-serif; margin: 0; padding: 20px; background-color: var(--bg); color: var(--text); line-height: 1.8; }
+        .container { max-width: 900px; margin: auto; background: var(--card-bg); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        h1 { text-align: center; border-bottom: 2px solid #eee; padding-bottom: 20px; color: var(--primary); margin-top: 0; }
+        h2 { font-size: 1.4em; border-left: 5px solid var(--accent); padding-left: 15px; margin-top: 30px; margin-bottom: 20px; color: #2c3e50; }
+        h3 { color: #2c3e50; margin-top: 0; }
+
+        /* 儀軌區塊 */
+        .ritual-section { background-color: #fffbf0; padding: 25px; border-radius: 10px; margin-bottom: 30px; border: 1px solid #ffe0b2; }
+        .ritual-step { margin-bottom: 20px; }
+        .ritual-step strong { font-size: 1.1em; color: #d35400; display: block; margin-bottom: 10px; }
+        
+        .prayer-text { 
+            font-weight: bold; color: #444; background: rgba(255,255,255,0.8); 
+            padding: 15px; border-radius: 8px; border-left: 4px solid #bdbdbd; 
+            margin: 10px 0; line-height: 2.5; 
+        }
+        
+        .inline-input {
+            border: none; border-bottom: 2px solid var(--primary); background: transparent;
+            font-size: 1.1em; padding: 2px 5px; color: #d81b60; font-weight: bold;
+            text-align: center; width: 120px; transition: 0.3s;
+        }
+        .inline-input:focus { outline: none; border-bottom: 2px solid var(--accent); background: #fff3e0; }
+        .question-input { width: 300px; text-align: left; }
+        
+        /* 照片區 */
+        .image-container { text-align: center; margin: 20px 0; }
+        .bodhisattva-img { 
+            max-width: 300px; width: 100%; height: auto; 
+            border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); border: 5px solid #fff; 
+        }
+
+        /* 占察區 */
+        .tool-section { display: block; border-top: 3px dashed #ddd; margin-top: 40px; padding-top: 20px; }
+        button { background-color: var(--primary); color: white; padding: 10px 15px 10px 10px; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; transition: 0.3s; margin-right: 10px; margin-bottom: 10px; }
+        button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        .confirm-btn { background-color: var(--accent); color: #000; font-weight: bold; display: block; margin-top: 10px; }
+        .reset-btn { background-color: #ef5350; }
+
+        /* 結果顯示 (Phase 1 分類) */
+        .result-box { background: #f0f4c3; padding: 20px; border-radius: 8px; margin-top: 15px; display: none; border: 1px solid #cddc39; }
+        
+        .karma-group-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 10px; }
+        .karma-group { background: rgba(255,255,255,0.6); padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0; }
+        .karma-group h4 { margin-top: 0; margin-bottom: 10px; border-bottom: 2px solid #b0bec5; padding-bottom: 5px; color: #546e7a; }
+        
+        .pure-karma-msg { background: #e0f7fa; color: #006064; padding: 20px; border-radius: 8px; text-align: center; font-weight: bold; font-size: 1.2em; border: 2px solid #00bcd4; }
+        
+        /* 標籤樣式 */
+        .karma-tag { display: inline-block; padding: 4px 12px; border-radius: 15px; font-size: 0.9em; font-weight: bold; color: white; margin: 3px; }
+        .tag-good { background-color: #2e7d32; }
+        .tag-evil { background-color: #c62828; }
+
+        /* 歷史紀錄 */
+        .log-entry { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; border-left: 4px solid var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .log-full-text { white-space: pre-wrap; color: #444; margin-top: 8px; font-size: 0.95em; line-height: 1.6; border-top: 1px dotted #eee; padding-top: 5px; }
+
+        /* 第二輪相 */
+        .phase-two-item { background: #fff; padding: 10px 15px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .red-line { color: #d32f2f; font-weight: bold; }
+        .black-line { color: #212121; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>☸️ 地藏占察惡業</h1>
+    
+    <div class="ritual-section">
+        <h2>🙏 占察前行儀軌</h2>
+        
+        <div class="ritual-step">
+            <strong>一、淨身與觀想</strong>
+            <p>請先洗手、淨身，讓心裡平靜下來。</p>
+            <div class="image-container">
+                <img 
+                    src="https://ksitigarbha-twhk.org/wp-content/uploads/2024/05/-%E8%8D%83%E7%81%A3%E5%9C%B0%E8%97%8F%E6%AE%BF-%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%96%A9%E5%8F%A4%E5%BB%9F%E5%AF%BA%E5%BB%9F-e1717060708123.jpeg" 
+                    alt="地藏菩薩聖像" 
+                    class="bodhisattva-img"
+                    referrerpolicy="no-referrer"
+                >
+            </div>
+        </div>
+
+        <div class="ritual-step">
+            <strong>二、禮佛 (一稱一禮拜)</strong>
+            <div class="prayer-text" style="line-height:1.8;">
+                至心敬禮，十方一切諸佛！<br>
+                至心敬禮，十方一切法藏！<br>
+                至心敬禮，十方一切賢聖僧！<br>
+                至心敬禮，地藏菩薩摩訶薩！ (三稱三拜)
+            </div>
+        </div>
+
+        <div class="ritual-step">
+            <strong>三、供養 (觀想香花供養)</strong>
+            <div class="prayer-text" style="line-height:1.8;">
+                嚴持香華，如法供養，願此香華雲。遍滿十方界。供養一切佛。<br>
+                尊法諸賢聖，無邊佛土中，受用作佛事！ (一禮拜)
+            </div>
+        </div>
+
+        <div class="ritual-step">
+            <strong>四、稱名與稟白</strong>
+            <p>雙掌合十，一心祈禱：</p>
+            <div class="prayer-text">
+                弟子 <input type="text" id="user-name" class="inline-input" placeholder="輸入法名"> ，現是生死凡夫，罪障深重，不知三世業報因緣，多懷疑惑，
+                <br>
+                今以 <input type="text" id="question-input" class="inline-input question-input" placeholder="請輸入問題"> 事，
+                <br>
+                敬依菩薩所示三種輪相，如法占察，至心仰扣地藏慈尊，願以大悲力，加被拯接，除我疑障！
+            </div>
+            <button class="confirm-btn" onclick="confirmQuestion()">🔒確認問題並稟白</button>
+            
+            <p style="margin-top:15px;">之後，雙掌合十，一心稱念：<strong>南無地藏菩薩摩訶薩！</strong> (數聲)</p>
+        </div>
+
+        <div class="ritual-step">
+            <strong>五、乞請 (占察前最後祈禱)</strong>
+            <div class="prayer-text" style="line-height:1.8;">
+                地藏菩薩摩訶薩！大慈大悲！惟願護念我，及一切眾生，速除諸障，增長淨信，令今所觀，稱實相應！
+            </div>
+        </div>
+    </div>
+
+    <div class="tool-section" id="main-tools">
+        
+        <div style="margin-bottom: 40px;">
+            <h3>✅ 步驟 1: 占察三世業報總相 (第一輪相)</h3>
+            <p><strong>若顯現「清淨空白相」，則無須占察第二輪。</strong></p>
+            <button onclick="startPhaseOne()">🔥進行第一輪相占察 </button>
+            <div id="result-phase-one" class="result-box"></div>
+        </div>
+
+        <div id="phase-two-wrapper" style="margin-bottom: 40px; display:none;">
+            <h3>⚖️ 步驟 2: 占察身口意業輕重 (第二輪相)</h3>
+            <p>針對上方顯現的業相，判斷其輕重。若結果不相應，請點擊「重測」。</p>
+            <div id="phase-two-container"></div>
+        </div>
+
+        <div id="phase-three-wrapper">
+            <h3>🔮 步驟 3: 占察所求之事 (第三輪相 1-189)</h3>
+            <div style="background: #e3f2fd; padding: 10px; border-left: 5px solid #2196f3; margin-bottom: 15px;">
+                <strong>當前問題：</strong> <span id="current-question-display" style="color:#d81b60;">(尚未輸入)</span>
+            </div>
+            
+            <button onclick="startPhaseThree()">🔥進行第三輪相占察 (得經文果報)</button>
+            <button class="reset-btn" onclick="resetPhaseThree()">🔄開啟新問題 (清除問題/保留名字)</button>
+            
+            <div id="result-phase-three" class="result-box"></div>
+            
+            <h4 style="margin-top:30px;">📜 歷史占察紀錄</h4>
+            <div id="log-container">目前無占察紀錄。</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // *** 全域變數 ***
+    let deterministicSeed = new Date().getTime();
+    let logIndex = 0;
+    let currentManifestedKarma = [];
+    let phaseThreeLogs = [];
+    let userQuestion = "";
+
+    // 物理第三輪定義 (修正版)
+    const PHASE_3_WHEELS = [
+        [1, 2, 3, 0],
+        [4, 5, 6, 0],
+        [7, 8, 9, 0],
+        [10, 11, 12, 0],
+        [13, 14, 15, 0],
+        [16, 17, 18, 0]
+    ];
+
+    // 第一輪相業名定義 (分類用)
+    // 身業: 0,1,2
+    // 口業: 3,4,5,6
+    // 意業: 7,8,9
+    const KARMA_PAIRS = [
+        { name: '殺生', good: '不殺生', bad: '殺生', type: '身' },
+        { name: '偷盜', good: '不偷盜', bad: '偷盜', type: '身' },
+        { name: '邪淫', good: '不邪淫', bad: '邪淫', type: '身' },
+        { name: '妄語', good: '不妄語', bad: '妄語', type: '口' },
+        { name: '兩舌', good: '不兩舌', bad: '兩舌', type: '口' },
+        { name: '惡口', good: '不惡口', bad: '惡口', type: '口' },
+        { name: '綺語', good: '不綺語', bad: '綺語', type: '口' },
+        { name: '貪慾', good: '不貪慾', bad: '貪慾', type: '意' },
+        { name: '瞋恚', good: '不瞋恚', bad: '瞋恚', type: '意' },
+        { name: '邪見', good: '不邪見', bad: '邪見', type: '意' }
+    ];
+
+    const OUTCOMES_189 = {
+        1: { o: "求上乘得不退。", v: "追求上乘佛法而不會退步或退怯，會得到不退的境界，可以得到大乘佛法的境界。" },
+        2: { o: "所求果現當證。", v: "所追求的道果今生便可證得。" },
+        3: { o: "求中乘得不退。", v: "追求中乘佛法會得到不退的境界。" },
+        4: { o: "求下乘得不退。", v: "追求下乘佛法會得到不退的境界。" },
+        5: { o: "求神通得成就。", v: "所求的神通、感應可以得到成就。" },
+        6: { o: "修四梵得成就。", v: "修行慈、悲、喜、捨這四種禪行。這四種無量心可以成就。" },
+        7: { o: "修世禪得成就。", v: "修行世間的禪定，例如：初禪、二禪、三禪、四禪等都可以成就。" },
+        8: { o: "所欲受得妙戒。", v: "將可以得到所要受的微妙戒法。" },
+        9: { o: "所曾受得戒具。", v: "過去曾經受戒的成就，已經得到了戒體。" },
+        10: { o: "求上乘未住信。", v: "研求上乘佛法尚未得到堅固的信心，所以尚未證入果位。" },
+        11: { o: "求中乘未住信。", v: "研求中乘佛法尚未得到堅固的信心。" },
+        12: { o: "求下乘未住信。", v: "研求下乘佛法尚未得到堅固的信心。" },
+        13: { o: "所觀人為善友。", v: "所想要瞭解的人是善知識或益友，可以好好地深交。" },
+        14: { o: "隨所聞是正法。", v: "所聽聞的道理是正法，要堅信修持。" },
+        15: { o: "所觀人為惡友。", v: "所想要瞭解的人是一位惡友，不能深交和信任他。" },
+        16: { o: "隨所聞非正教。", v: "所聽聞的道理不是正確的教法，不能全部接受，需要再深入瞭解。" },
+        17: { o: "所觀人有實德。", v: "所要觀察的人有真實的德行，值得信任和跟隨。" },
+        18: { o: "所觀人無實德。", v: "所要觀察的人沒有真實的德行，要小心觀察他的言行。" },
+        19: { o: "所觀義不錯謬。", v: "所瞭解的義理沒有錯誤，是可以相信接受的。" },
+        20: { o: "所觀義是錯謬。", v: "所瞭解的義理有錯誤，不能盲目相信。" },
+        21: { o: "有所誦不錯謬。", v: "所誦念的文句沒有錯誤，可以繼續精進用功。" },
+        22: { o: "有所誦是錯謬。", v: "所誦唸的文句有錯誤，要趕快尋求善知識來改正。" },
+        23: { o: "所修行不錯謬。", v: "所修行的方式沒有差錯，要繼續更精進用功。" },
+        24: { o: "所見聞是善相。", v: "所見聞的事物是善良和吉祥的象徵，可以好好學習、效法。" },
+        25: { o: "有所證為真實。", v: "所證得的境界真實不虛，不是外魔現的假相，要繼續精進用功。" },
+        26: { o: "有所學是錯謬。", v: "所學習的事物有錯誤，要趕快尋求師父、善知識來改正。" },
+        27: { o: "所見聞非善相。", v: "所見聞的事物不是良善和吉祥的象徵，不可學習效法，要知退卻。" },
+        28: { o: "有所證非正法。", v: "所證得的不是正法，已被外魔所侵擾，要儘快禮佛、行懺悔。" },
+        29: { o: "有所獲邪神持。", v: "所護持的是邪神，所有的感應、神通外力都是會有害於你的。" },
+        30: { o: "所能說邪智辯。", v: "所說的是出於邪惡的智慧和辯才，不循正道而行，會有邪見的惡報。" },
+        31: { o: "所玄知非人力。", v: "所知道的不是人力，指的是鬼神的神通而非正道，已被外魔所侵擾 ，要儘快禮佛、行懺悔。" },
+        32: { o: "應先習觀智道。", v: "應該先學習觀照的智慧和方法，不要貢高傲慢，學習應循序漸進來安排，不可急躁。" },
+        33: { o: "應先習禪定道。", v: "應該先學習禪定的方法，你有這種根性，可以好好來領悟世間的禪法。" },
+        34: { o: "觀所學無障礙。", v: "所學習的法門沒有障礙，是一個好的因緣，可以一門深入來修持。" },
+        35: { o: "觀所學是所宜。", v: "所學習的方法或教材很適宜您的因緣，是一個好的因緣，可以一門深入來修持。" },
+        36: { o: "觀所學非所宜。", v: "所學習的方法或教材不適宜，不適合你的因緣，可以另外再尋求善知識來求法。" },
+        37: { o: "觀所學是宿習。", v: "現在所學習的方法或教材，前世你曾學習過，所以你會啟發很多的大智慧。" },
+        38: { o: "觀所學非宿習。", v: "所學的事物過去世沒有學過，但可以好好用功來學習，一樣會有所成。" },
+        39: { o: "觀所學善增長。", v: "所學習的方式和教材能增長善根，是一個很好的因緣，可以一門深入來修持。" },
+        40: { o: "觀所學方便少。", v: "所學習的不太方便，因緣尚未具足，需要再等待時機或另外再尋求。" },
+        41: { o: "觀所學無進趣。", v: "學習沒有進步的現象，你的努力、用心還不夠，還需要再加強。" },
+        42: { o: "所求果現未得。", v: "所追求的道果現在尚未證得，要看看是否方法有所不適合、還是因緣尚不具足。" },
+        43: { o: "求出家當得去。", v: "請求出家可以圓滿實現，機緣已具足，應該要來精進、用功了。" },
+        44: { o: "求聞法得教示。", v: "請求聞法可以得到教導和啟示，慧根已現，可多接觸善知識，對你的幫助會很大。" },
+        45: { o: "求經卷得讀誦。", v: "請求的經卷可以讀誦，這是正法所寫成的，可以好好來用功研讀。" },
+        46: { o: "觀所作是魔事。", v: "所占察的那種行為是魔事，要小心你的行為了，你已被外魔附身了。" },
+        47: { o: "觀所作事成就。", v: "所做的事業可以得到成就，你的福報將至，需懂得知福惜福。" },
+        48: { o: "觀所作事不成。", v: "所做的事業無法得成就，你的業報將至，要趕快積福、修慧、行懺。" },
+        49: { o: "求大富財盈滿。", v: "事業資財盈滿、可致大富、福報將至，但需懂得知福惜福和佈施。" },
+        50: { o: "求官位當得獲。", v: "可以得到所求的官位，需修慧造福百姓，福報才能久遠。" },
+        51: { o: "求釋命得延年。", v: "追求壽命，得以延年，現世福報來現，要懂得惜福感恩。" },
+        52: { o: "求世仙當得獲。", v: "可以遇到所求的仙人或老師，機緣已具足，應該要來精進、用功了。" },
+        53: { o: "觀學問多所達。", v: "學問很通達，累世的慧根已顯現，要善於應用、修持。" },
+        54: { o: "觀學問少所達。", v: "學問不太通達，受到前世因果業力來困，需要進一步來修慧改善。" },
+        55: { o: "求師友得如意。", v: "可以得到所祈求的良師益友，一心堅定，貴人自然會來相助。" },
+        56: { o: "求弟子得如意。", v: "可以得到如意的弟子，善法相傳有望，可以更加發揚光大。" },
+        57: { o: "求父母得如意。", v: "可以順利找到雙親，祈願有感來現，要知感恩迴向。" },
+        58: { o: "求男女得如意。", v: "可以得到如意的子女，祈願有感來現，要知感恩迴向。" },
+        59: { o: "求妻妾得如意。", v: "可以得到如意的妻妾，這是福報現前，祈願有感來現，要知感恩迴向。" },
+        60: { o: "求同伴得如意。", v: "可以得到如意的伴侶，這是福報現前，祈願有感來現，要知感恩迴向。" },
+        61: { o: "觀所慮得和合。", v: "所擔心的事情結局會圓滿，所祈願有感應來現前，要知感恩迴向。" },
+        62: { o: "所觀人心懷恚。", v: "所占卜者或是相處互動的人心懷憎恨，需注意業報或小人來加害。" },
+        63: { o: "求無恨得歡喜。", v: "解除仇恨，皆大歡喜，以慈悲心來處理，會有善報的。" },
+        64: { o: "求和合得如意。", v: "追求和合，能夠如意，放下一切，自然事事順暢、如意。" },
+        65: { o: "所觀人心歡喜。", v: "所占卜的人或相處互動的人心存歡喜，喜事將現，值得期待。" },
+        66: { o: "所思人得會見。", v: "可以會見所思念的人，等待和信心會有圓滿的結果。" },
+        67: { o: "所思人不復會。", v: "無法會見所思念的人，和他的因緣已盡，要有所了悟和放下。" },
+        68: { o: "所請喚得來集。", v: "所邀請的人會來聚集，氣運旺順，可以事事如意。" },
+        69: { o: "所憎惡得離之。", v: "可以遠離所憎惡的人，不要有所罣礙，自然心想事成。" },
+        70: { o: "所愛敬得近之。", v: "可以親近所敬愛的人，好因緣將至，要多加把握。" },
+        71: { o: "觀欲聚得和集。", v: "所要聚集的人可以和睦相處，好因緣將至，要多所把握。" },
+        72: { o: "觀欲聚不和集。", v: "所要聚集的人不能和睦相處，要懂的進退、相處之道，能退守為佳。" },
+        73: { o: "所請喚不得來。", v: "所邀請的人不會來了，你的氣運不順，要知進退、相處之道。" },
+        74: { o: "所期人必當至。", v: "所期待的人一定會來，你的氣運旺順，可以事事如意，要多所把握。" },
+        75: { o: "所期人住不來。", v: "所期待的人有事耽擱不會來了。" },
+        76: { o: "所觀人得安吉。", v: "所占卜的人或相處互動的人，可以平安吉利，不必太擔心。" },
+        77: { o: "所觀人不安吉。", v: "所占卜的人或相處互動的人，不能平安吉利，儘快祈求菩薩保佑、護持。" },
+        78: { o: "所觀人已無身。", v: "所占卜的人或相處互動的人，已經沒有靈魂意識，或是並沒有身孕。" },
+        79: { o: "所望見得睹之。", v: "可以看見所期望的事物或人，值得期待、努力。" },
+        80: { o: "所求覓得見之。", v: "可以找到所尋求的事物，繼續祈求、祝禱，就可如願。" },
+        81: { o: "求所聞得吉語。", v: "想聽聞的事物可以得到吉祥的消息，這是善知識，多所接觸。" },
+        82: { o: "所求見不如意。", v: "不能順利遇到所求見的人，你的氣運不順、貴人不現，自己要多所反省、警惕自己。" },
+        83: { o: "觀所疑即為實。", v: "所懷疑的事情是的確是如同你所懷疑的，是存在的、虛假不真實的，要多加觀察，不能隨便輕易相信他人。" },
+        84: { o: "觀所疑為不實。", v: "所懷疑的事情是不存在的，是你多疑了，這是真實可以信任的事情，不必再懷疑了。" },
+        85: { o: "所觀人不和合。", v: "所占卜的人或相處互動的人無法和你和合圓滿，因緣、個性不和，再重新找過對象。" },
+        86: { o: "求佛事當得獲。", v: "所求的佛事，可以順利獲得，虔誠禮求佛菩薩自會加持庇佑。" },
+        87: { o: "求供具當得獲。", v: "所求的供養器具，能順利得到，虔誠禮求佛菩薩自會加持庇佑。" },
+        88: { o: "求資生得如意。", v: "所求的財富資生器物，能順利得到，貴人、福報已至，可以如願順利。" },
+        89: { o: "求資生少得獲。", v: "所求的財富、資生器物，很少能順利得到，業障很深要趕快反省、懺悔、多佈施，才能改善氣運的不順。" },
+        90: { o: "有所求皆當得。", v: "所祈求的事物都可以圓滿得到，貴人、福報已至，可以如願順利。" },
+        91: { o: "有所求皆不得。", v: "所祈求的事物都不能得到，要趕快反省、懺悔、佈施，才能改善氣運的不順。" },
+        92: { o: "有所求少得獲。", v: "所祈求的事物可以得到少許，有些障礙、 業障的干擾，需要進一步來化解，就可順利滿意。" },
+        93: { o: "有所求得如意。", v: "所祈求的事物可以如意獲得，貴人、福報已至，可以如願順利。" },
+        94: { o: "有所求速當得。", v: "所祈求的事物可以很快獲得，貴人、福報已至，可以如願順利。" },
+        95: { o: "有所求久當得。", v: "要經過較久的一段時間，所祈求的事物才能獲得，有些因果障礙、業障的干擾，需要進一步來化解。" },
+        96: { o: "有所求而損失。", v: "祈求的事物，會蒙受損失，有障礙、 業障的干擾，需要進一步來化解。" },
+        97: { o: "有所求得吉利。", v: "祈求的事物，會得到吉利，貴人、福報已至，可以順利如願。" },
+        98: { o: "有所求而受苦。", v: "祈求的事物，會受到苦惱，這是一種業報的考驗，需要多積福報和佈施，才能消除。" },
+        99: { o: "觀所失求當得。", v: "所遺失的財物、或損失的投資，可以找到再獲得，只要一心虔誠發願，煩惱自會解決。" },
+        100: { o: "觀所失求不得。", v: "所遺失的財物、或損失的投資，無法再求得，你的厄運已經開始了，要多注意。" },
+        101: { o: "觀所失自還得。", v: "所遺失的財物、或損失的投資，自己還會獲得，所做的福德已得回報，要更加精進。" },
+        102: { o: "求離厄得脫離。", v: "能夠脫離困厄，壞運已經慢慢離去了，要更加緊用功、精進。" },
+        103: { o: "求離病得除愈。", v: "疾病可以除癒，這只是一小訊息，往後還是要多注意身體健康。" },
+        104: { o: "觀所去無障難。", v: "所要去的地方或新的工作和計畫，沒有障礙和災難，可以多做規劃和常久的居住安排。" },
+        105: { o: "觀所去有障難。", v: "所要去的地方或新的工作和計畫，有障礙和困難，那不是一個適合的地方，另外再找過。" },
+        106: { o: "觀所住得安止。", v: "所居住的地方或目前的家境可以平安，沒有外魔的干擾，要注意的只是自己的因素。" },
+        107: { o: "觀所住不得安。", v: "所居住的地方或目前的家境不得安寧，有外魔或風水氣運磁場的干擾，需要請師父看過並且進一步來處理。" },
+        108: { o: "所向處得安快。", v: "所去的地方或新的工作和計畫，可以得到平安快樂，好好把握和規劃，你是一個有福報的人。" },
+        109: { o: "所向處有厄難。", v: "所去的地方或新的工作和計畫，有災難，最好能避免不去，若非去不可，需要祈求菩薩保佑、 誦念佛號十萬聲。" },
+        110: { o: "所向處為魔網。", v: "所去的地方或新的工作和計畫，會造成你心思偏差和欲望的產生，或有邪魔的引誘，是不能去的地方，會有很不好的沖煞。" },
+        111: { o: "所向處難開化。", v: "所去的地方或是或新的工作和計畫的人，還很難溝通度化，因緣不具足、 資質較鈍，不要過於勉強了。" },
+        112: { o: "所向處可開化。", v: "所去的地方或是或新的工作和計畫的人，是可以來開智慧度化，彼此有良好的互動溝通，是個弘揚佛法的好地方，可以多花時間和精神。" },
+        113: { o: "所向處自獲利。", v: "所去的地方或是或新的工作和計畫，可以獲得利益，全力把握多用功，可以得到心中的期待。" },
+        114: { o: "所遊路無惱害。", v: "所經過的道路或是旅程或是外在聯誼，沒有煩惱和災厄，一路順風、健康愉快。" },
+        115: { o: "所遊路有惱害。", v: "所經過的道路或是旅程的地方或是外在聯誼，有干擾和災害，注意危險和沖煞，多唸念佛號、持咒，請求菩薩保佑，或請師父來化解。" },
+        116: { o: "君民惡饑饉起。", v: "君主（主管、主事者、祖先、家中長輩、先生）和人民（員工、家人）互相厭惡，而且會發生衝突或離散或天災飢荒等意外。" },
+        117: { o: "君民惡多疾疫。", v: "君主（主管、主事者、祖先、家中長輩、先生）和人民（員工、家人）互相厭惡，而且會發生精神憂鬱症或身體病痛。" },
+        118: { o: "君民好國豐樂。", v: "君主（主管、主事者祖先、、家中長輩、先生）和人民（員工、家人）友好，因此國泰民豐，一家和樂。" },
+        119: { o: "君無道國災亂。", v: "君主（主管、主事者、祖先、家中長輩、先生）無道固執不講理，國家（公司、家庭）會發生衝突和引起災亂、煩惱。" },
+        120: { o: "君修德災亂滅。", v: "君主（主管、主事者、祖先、家中長輩、先生）如有修養德性，國家（公司、家庭）的災亂煩惱自會消滅。" },
+        121: { o: "君行惡國將破。", v: "君主（主管、主事者、家中長輩、先生）行惡霸道，國家（公司、家庭）將破滅、毀敗、造業深重。" },
+        122: { o: "君行善國還立。", v: "君主（主管、主事者、祖先、家中長輩、先生）一心修善佈施，國家（公司、事業、家庭）將會很快的復興美滿。" },
+        123: { o: "觀所避得度難。", v: "您所來躲避或修持的地方或修行的功課，可以讓您脫離災難、 厄運煩惱，但要持續精進用功和祈求菩薩保佑。" },
+        124: { o: "觀所避不脫難。", v: "您所來躲避或修持的地方或修行的功課，無法逃避這個災難煩惱，因果業報即將現前，自己要心生反省、懺悔，不能有怨恨，才能有機會改善這個厄運。" },
+        125: { o: "所住處眾安穩。", v: "所居住的地方家宅或目前家境，大家身心安穩，多要懂得知福惜福。" },
+        126: { o: "所住處有障難。", v: "所居住的地方家宅或目前家境，有障礙和困難，要很忍耐守成，堅定信心，才能有所轉機。" },
+        127: { o: "所依聚眾不安。", v: "所居住或工作場所或是聚集的道場環境，大眾不安穩，這是有外力、外魔的干擾，或彼此衝突多是非，大家心思偏差散亂，需要儘快來處理。" },
+        128: { o: "閑靜虛無諸難。", v: "住家是個寧靜的地方，沒有各種災難陰煞，若有不安穩，要自己多反省、檢討了，只要沈靜你的心思，許多問題自然可以來化解。" },
+        129: { o: "觀怪異無損害。", v: "這種奇怪的現象或外靈干擾，不會造成損害，可能只是一種自然的反應現象，不用太驚訝。" },
+        130: { o: "觀怪異有損害。", v: "這種怪異的現象或外靈干擾，會造成損害，要小心天災或意外或外魔的來到，要另外尋求原因來瞭解。" },
+        131: { o: "觀怪異精進安。", v: "這種怪異的現象或外靈干擾，在精進修行以後，自然就平安無事，這只是一時的現象，要更精進用功。" },
+        132: { o: "觀所夢無損害。", v: "所作的夢也是一種外靈的影響，對人沒有損害，只是一般的夢境，沒有什麼意義。" },
+        133: { o: "觀所夢有損害。", v: "所作的夢也是一種外靈的影響，對人有損害，這是一種警訊了，要趕快進一步來尋求原因。" },
+        134: { o: "觀所夢精進安。", v: "所作的夢也是一種外靈的影響，在精進修行以後，自然平安，這是魔考的干擾，繼續修持自然沒事。" },
+        135: { o: "觀所夢為吉利。", v: "所作的夢是吉利，菩薩來現瑞相來庇蔭感應，但不要過於著相，一切以平常心看待。" },
+        136: { o: "觀障亂速得離。", v: "障礙和災亂將會很快除離，貴人菩薩會感應來相助，要多感恩惜福。" },
+        137: { o: "觀障亂漸得離。", v: "障礙和災亂將會逐漸除離，但是信心還不夠堅定，需再更精進用功修持和佈施，問題自然就會解決。" },
+        138: { o: "觀障亂不得離。", v: "這些障礙、災亂或天命、因果，將無法脫離，這是你該面對的業障，要心生反省、懺悔，虛心接受，不能有怨。" },
+        139: { o: "觀障亂一心除。", v: "這些障礙、災亂或天命、因果，只要專心修行後，便可化解，這是一時的過渡時期。" },
+        140: { o: "觀所難速得脫。", v: "這些困難很快就會消除，貴人、菩薩會感應來相助，要多感恩惜福。" },
+        141: { o: "觀所難久得脫。", v: "需要長久的一段時間，這些困難煩惱才會消除，因為信心還不夠堅定，需再更精進修持與佈施，自然就會解決。" },
+        142: { o: "觀所難受衰惱。", v: "遇到這種困難會導致衰敗和苦惱，這是你該面對的業障，要心生反省，不能有怨。" },
+        143: { o: "觀所難精進脫。", v: "遇到這種困難，只要精進就可突破難關，這只是一時的過渡時期和考驗。" },
+        144: { o: "觀所難命當盡。", v: "遇到這種困難會有生命的危險，這是你該面對的業障果報，或是冤親債主來索，要心生反省、懺悔，並且虛心接受，不能有怨。" },
+        145: { o: "觀所患大不調。", v: "所患的疾病〈困擾〉是由於非人、亡靈、鬼魅、妖精等影響，造成體內機能代謝系統不調和所致，是自己的身體病變，要趕快就醫醫治。" },
+        146: { o: "觀所患非人惱。", v: "所患的疾病〈困擾〉是由於非人、亡靈、鬼魅、妖精等的惱害沖煞，不是身體的病變，趕快尋求師父化解制煞處理。" },
+        147: { o: "觀所患合非人。", v: "所患的疾病〈困擾〉是跟鬼神非人、亡靈、鬼魅、妖精等，非人的感應附身有關係，不是身體的病變，趕快尋求師父化解。" },
+        148: { o: "觀所患可療治。", v: "所患的疾病〈困擾〉可以治療，不必太擔心，正常就醫服藥，繼續修行用功即可。" },
+        149: { o: "觀所患難療治。", v: "所患的疾病〈困擾〉很難治療處理，這是因果業報現前的因果病，吃藥也很難治療，需另行尋求菩薩的法門來醫治。" },
+        150: { o: "觀所患精進差。", v: "所患的疾病〈困擾〉，是因為不精進修持功課所造成，需要精進修行菩薩法門後，自然就會痊癒。" },
+        151: { o: "觀所患久長苦。", v: "所患的疾病〈困擾〉，會長久受苦，這是累世的業障因果帶來的困擾，需要忍耐受持並且真心的懺悔，才能解脫。" },
+        152: { o: "觀所患自當差。", v: "所患的疾病〈困擾〉，自然會痊癒，一時的疾病或沖煞，靜心調養自會痊癒。" },
+        153: { o: "所向醫堪能治。", v: "所患的疾病〈困擾〉，醫師可以治癒，自然的身體病變，需要服藥或住院治療自然就會痊癒。" },
+        154: { o: "觀所療是對治。", v: "現在所治療〈修行〉的方式，是正確的對治法，不用再懷疑的，好好的醫治用功吧。" },
+        155: { o: "所服藥當得力。", v: "所服用的藥物會生效，這是你的福報，遇到適合的醫治，要多惜福感恩。" },
+        156: { o: "觀所患得除愈。", v: "所患的疾病〈困擾〉可以痊癒，這是你的福報，遇到適合的醫治，要多惜福感恩。" },
+        157: { o: "所向醫不能治。", v: "所患的疾病〈困擾〉醫生無法治癒，這是業報現前或陰煞附身，吃藥也很難治療，需另行尋求菩薩的法門來醫治。" },
+        158: { o: "觀所療非對治。", v: "所治療的方式並不正確，要請醫師另行檢查，或轉院改換醫療方式，才會有效治療。" },
+        159: { o: "所服藥不得力。", v: "所服用的藥物沒有效力，要請醫師另行檢查，並不是現在這種疾病。" },
+        160: { o: "觀所患命當盡。", v: "所患的疾病會導致生命的危險，已經用錯了藥物，不能再繼續服用了，需要再另外檢查。" },
+        161: { o: "從地獄道中來。", v: "是從地獄道來投胎的，或是地獄使者發願來轉世，所以今世的業報仍會很重，生活的煩惱和困苦仍會很多，要多精進用功和佈施才能化解厄運。" },
+        162: { o: "從畜生道中來。", v: "是從畜生道來投胎的，個性資質較愚鈍、直率，天生動物本性仍很濃厚。" },
+        163: { o: "從餓鬼道中來。", v: "是從餓鬼道來投胎的，今世的業報仍會很深重，尤其貪嗔痴慢疑劣性也會明顯，而導致生活的煩惱和困苦仍會很多。" },
+        164: { o: "從阿修羅道中來。", v: "是從阿修羅道（仙人）因犯戒造業而被降罰來投胎，今世的口業善惡性仍很深重、個性剛烈，但又有修持的智慧根性，大都有才能，如能自知省悟，即可悟道更進一層次。" },
+        165: { o: "從人道中而來。", v: "是從人道來投胎的，今世福報平凡，是一般普通世人百姓，業力也不深，若能有積福、修持，將會有很大的進步。" },
+        166: { o: "從天道中而來。", v: "是從天道因犯戒造業而被降罰來投胎，天性善良慈悲佛緣深重，雖然福報大，但是魔考更大，一生波折大起、大落，是有使命來行天道的一生。" },
+        167: { o: "從在家中而來。", v: "他前世是在家人，但前世有聽聞佛法、修持，所以今世佛性、慧根深厚，可以好好進一步來精進用功。" },
+        168: { o: "從出家中而來。", v: "他前世是出家人，但因俗世塵緣未了或犯戒造業，需再來今世渡化世人，對佛法領悟有自己的體悟和心得。" },
+        169: { o: "曾值佛供養來。", v: "曾經遇見和供養佛陀，福報深厚，今世可得大智慧、 大福報，慈悲善良、而深得眾人的擁載。" },
+        170: { o: "曾親供養賢聖來。", v: "曾經親近和供養聖賢，可得大智慧、身居重要事業或官位，一生不愁財祿，妻賢子孝、兄友弟恭。" },
+        171: { o: "曾得聞深法來。", v: "過去世曾經聽聞深奧的佛法，今世出世、入世隨心所欲，佛法禪修的大智慧賢者、大導師、一代宗師，弟子追隨者眾多，不貪求世俗名祿。" },
+        172: { o: "捨身已入地獄。", v: "命終後，會墮入地獄，今世十種惡業，業報深重，又未行善事廣積福報。" },
+        173: { o: "捨身已作畜生。", v: "命終後，會作畜生，除犯以上十種業報，又貪痴愚昧、 不思學習成長，品德敗壞、謗佛、毀佛，不信因果。" },
+        174: { o: "捨身已作餓鬼。", v: "命終後，會作餓鬼，今世傷天害理、魚肉鄉民、壞事作盡，現世的大惡人，五毒深重。" },
+        175: { o: "捨身已作阿修羅。", v: "命終後，會作阿修羅，有佛法慧根，卻是嗔心、善惡性、怨念過重，難過忍辱、守戒的考驗關口。" },
+        176: { o: "捨身已生人道。", v: "命終後，會再投生人間，現世善良、 慈悲，不作惡、多行善，卻是未多接觸佛法，慧根還不具足，一切業障因果都隨順因緣。" },
+        177: { o: "捨身已為人王。", v: "來世會在人間作國王、 總統、 元首，現世為大善人、 大宗教家，常懷悲天憫人的菩薩心，發願生生世世願來渡化世人。" },
+        178: { o: "捨身已生天道。", v: "命終後，會投生天界，大修行人、已了悟生死，超脫於六道之外，證果位者。" },
+        179: { o: "捨身已為天王。", v: "來世會在天界當天王，佛法的護持者，現世多造寺院、多印經書、多護持僧眾者。" },
+        180: { o: "捨身已聞深法。", v: "來世會聽到深奧的佛法，是個修行者，但還未了悟生死，證果位者，具此慧根，來世繼續精進修持。" },
+        181: { o: "捨身已得出家。", v: "來世會出家，現世修行者或許願而來還願者，或今世飽受情慾六根所苦的善良眾生。" },
+        182: { o: "捨身已值聖僧。", v: "來世會遇聖僧，今世跟隨、護持、侍奉大修行者，已有聽聞大智慧，但仍未領悟者。" },
+        183: { o: "捨身已生兜率天。", v: "命終後，會投生兜率天，現世大修行者或願發心追隨「彌勒菩薩」準備下一世，再來降世渡化眾生的有緣者。" },
+        184: { o: "捨身已生淨佛國。", v: "命終後，會往生清淨的佛國淨土，現世有大慈悲心、 能堅定對佛的信心無私的大奉獻，雖無大修行的慧根，仍能得佛菩薩來接引到佛國淨土。" },
+        185: { o: "捨身已尋見佛。", v: "命終後，馬上會遇見佛陀，現世得證果位的活菩薩，如一代宗師、大教家。" },
+        186: { o: "捨身已住下乘。", v: "來世會成就下乘的佛法，現世得知佛法，雖有修慧行善，但六慾世俗心仍重，或偶會遲疑犯小戒，信心不夠堅定的修行者。" },
+        187: { o: "捨身已住中乘。", v: "來世會成就中乘的佛法，現世已得六慾清淨、不求名利，或獨修小乘佛法，但尚未證果位、脫出六道之外者。" },
+        188: { o: "捨身已獲果證。", v: "來世會證得道果，現世開宗弘法、渡化世人眾生無數，傳授正法、正信、正覺，雖未悟道、深研佛法或出脫六道之外，但專行菩薩道者。" },
+        189: { o: "捨身已住上乘。", v: "來世會成就上乘的佛法，現世專行菩薩道，弘揚大乘佛法不出世獨修六根清淨、佛法研讀精深者。" }
+    };
+
+    function getDeterministicResult(min, max, steps = 1) {
+        const A = 1664525; const C = 1013904223; const M = 4294967296;
+        logIndex += steps;
+        let state = (deterministicSeed + (logIndex * 997)) % M;
+        state = (A * deterministicSeed + C) % M;
+        deterministicSeed = state;
+        const range = max - min + 1;
+        return Math.floor((state / M) * range) + min;
+    }
+
+    function confirmQuestion() {
+        const q = document.getElementById('question-input').value;
+        const n = document.getElementById('user-name').value;
+        if(!q) { alert("請輸入您要占察的問題。"); return; }
+        userQuestion = q;
+        document.getElementById('current-question-display').innerText = `[${n || '弟子'}] 問：${q}`;
+        alert("稟白完畢，請進行乞請後開始占察。");
+        document.getElementById('main-tools').scrollIntoView({behavior: 'smooth'});
+    }
+
+    // Phase 1: 第一輪相
+    function startPhaseOne() {
+        const container = document.getElementById('result-phase-one');
+        container.innerHTML = '';
+        container.style.display = 'block';
+        document.getElementById('phase-two-wrapper').style.display = 'none';
+
+        currentManifestedKarma = [];
+        
+        // 準備三個分類的 HTML 字串
+        let groups = { '身': '', '口': '', '意': '' };
+        let hasManifestation = false;
+
+        KARMA_PAIRS.forEach(pair => {
+            const result = getDeterministicResult(0, 3); 
+            let tag = '';
+            
+            if (result === 0) { // 善
+                currentManifestedKarma.push({ name: pair.good });
+                tag = `<span class="karma-tag tag-good">${pair.good}</span>`;
+                hasManifestation = true;
+            } else if (result === 1) { // 惡
+                currentManifestedKarma.push({ name: pair.bad });
+                tag = `<span class="karma-tag tag-evil">${pair.bad}</span>`;
+                hasManifestation = true;
+            }
+            
+            if (tag) {
+                groups[pair.type] += tag;
+            }
+        });
+
+        if (!hasManifestation) {
+            container.innerHTML = `
+                <div class="pure-karma-msg">
+                    🈳 十輪皆為清淨空白相<br><br>
+                    「不思善也不思惡，專求出離三界，才是修行的目標境界喔。」<br>
+                    <span style="font-size:0.8em; font-weight:normal; color:#00838f;">(此為清淨相，無須占察第二輪)</span>
+                </div>
+            `;
+        } else {
+            // 組合分類顯示
+            let html = '<div class="karma-group-container">';
+            html += `<div class="karma-group"><h4>身業</h4>${groups['身'] || '<span style="color:#999;font-size:0.9em;">(無顯現)</span>'}</div>`;
+            html += `<div class="karma-group"><h4>口業</h4>${groups['口'] || '<span style="color:#999;font-size:0.9em;">(無顯現)</span>'}</div>`;
+            html += `<div class="karma-group"><h4>意業</h4>${groups['意'] || '<span style="color:#999;font-size:0.9em;">(無顯現)</span>'}</div>`;
+            html += '</div>';
+            
+            container.innerHTML = html;
+            setupPhaseTwo();
+        }
+    }
+
+    // Phase 2
+    function setupPhaseTwo() {
+        const wrapper = document.getElementById('phase-two-wrapper');
+        const container = document.getElementById('phase-two-container');
+        wrapper.style.display = 'block';
+        
+        let html = '';
+        currentManifestedKarma.forEach((k, index) => {
+            html += `
+                <div class="phase-two-item">
+                    <div><strong>${k.name}</strong> <span id="p2-res-${index}"></span></div>
+                    <div>
+                        <button style="padding:5px 10px; font-size:14px;" onclick="rollPhaseTwo(${index})">占察</button>
+                        <button style="padding:5px 10px; font-size:14px; background:#ff9800; display:none;" id="retry-btn-${index}" onclick="rollPhaseTwo(${index})">重測</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function rollPhaseTwo(index) {
+        const result = getDeterministicResult(1, 4);
+        let content = '';
+        switch(result) {
+            case 1: content = '<span class="red-line">🟥🟥🟥🟥 (長紅: 善多重遠)</span>'; break;
+            case 2: content = '<span class="red-line">🟥🟥 (短紅: 善少輕近)</span>'; break;
+            case 3: content = '<span class="black-line">⬛⬛⬛⬛ (長黑: 惡多重遠)</span>'; break;
+            case 4: content = '<span class="black-line">⬛⬛ (短黑: 惡少輕近)</span>'; break;
+        }
+        document.getElementById(`p2-res-${index}`).innerHTML = ' ➔ ' + content;
+        document.getElementById(`retry-btn-${index}`).style.display = 'inline-block';
+    }
+
+    // Phase 3: 第三輪物理邏輯
+    function tossSixWheels() {
+        let tossSum = 0;
+        for (let i = 0; i < 6; i++) {
+            const faceIndex = getDeterministicResult(0, 3);
+            tossSum += PHASE_3_WHEELS[i][faceIndex];
+        }
+        return tossSum;
+    }
+
+    function startPhaseThree() {
+        let toss1 = tossSixWheels();
+        let toss2 = tossSixWheels();
+        let toss3 = tossSixWheels();
+        let finalSum = toss1 + toss2 + toss3;
+
+        if (finalSum === 0) finalSum = 1; // 邊界保護
+
+        let outcome = OUTCOMES_189[finalSum];
+        if (!outcome) outcome = { o: "數據錯誤", v: "無對應經文" };
+
+        const logEntry = {
+            sum: finalSum,
+            t1: toss1, t2: toss2, t3: toss3,
+            original: outcome.o,
+            vernacular: outcome.v,
+            question: userQuestion || "無題",
+            time: new Date().toLocaleTimeString()
+        };
+        phaseThreeLogs.unshift(logEntry);
+
+        const resBox = document.getElementById('result-phase-three');
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+            <div style="border:2px solid #5c6bc0; padding:20px; background:white; border-radius:10px;">
+                <div style="color:#666; font-size:0.9em; margin-bottom:10px;">
+                    視覺輪相：${logEntry.t1} + ${logEntry.t2} + ${logEntry.t3} = <strong>${logEntry.sum}</strong>
+                </div>
+                <h3 style="color:#2c3e50; margin:0;">第 ${logEntry.sum} 輪相</h3>
+                <div style="font-size:1.2em; color:#d35400; font-weight:bold; margin:10px 0;">${logEntry.original}</div>
+                <div style="border-top:1px dashed #ccc; padding-top:10px; color:#444;">
+                    <strong>白話解說：</strong><br>${logEntry.vernacular}
+                </div>
+            </div>
+        `;
+
+        updateLog();
+    }
+
+    function resetPhaseThree() {
+        phaseThreeLogs = [];
+        deterministicSeed = new Date().getTime();
+        document.getElementById('result-phase-three').style.display = 'none';
+        document.getElementById('question-input').value = '';
+        document.getElementById('current-question-display').innerText = '(請重新輸入)';
+        userQuestion = "";
+        updateLog();
+        alert("已重置感測場域，請重新稟白新問題。");
+    }
+
+    function updateLog() {
+        const container = document.getElementById('log-container');
+        if (phaseThreeLogs.length === 0) { container.innerHTML = "無紀錄。"; return; }
+        
+        container.innerHTML = phaseThreeLogs.map(log => `
+            <div class="log-entry">
+                <div style="margin-bottom:5px; font-weight:bold; color:#5c6bc0;">
+                    [${log.time}] 第 ${log.sum} 相 
+                    <span style="font-size:0.8em; color:#999; font-weight:normal;">(問: ${log.question})</span>
+                </div>
+                <div style="font-size:0.9em; color:#666; margin-bottom:5px;">
+                    (擲骰紀錄: ${log.t1} + ${log.t2} + ${log.t3})
+                </div>
+                <div style="font-weight:bold; color:#d35400;">${log.original}</div>
+                <div class="log-full-text">白話：${log.vernacular}</div> 
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>
